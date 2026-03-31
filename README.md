@@ -86,4 +86,21 @@ This is the place for you to write reflections:
 
 #### Reflection Subscriber-1
 
+**1. Mengapa RwLock Lebih Cocok Daripada Mutex?**
+- Multiple readers concurrent: Thread A, B, C bisa read bersamaan tanpa blocking
+- Write-lock eksklusif: Hanya 1 writer pada waktu tertentu
+
+Mutex memberikan exclusive lock untuk semua operasi (read & write), 
+menyebabkan bottleneck pada read-heavy workload. Setiap read operation harus menunggu write lock released.
+
+2. Mengapa Rust Tidak Allow Mutasi Static Variable Seperti Java
+
+Rust enforce memory safety di compile time. Mutable static variable tanpa synchronization bisa menyebabkan race conditions. multiple threads bisa access concurrent, menyebabkan data corruption.
+
+Solusi Rust: menggunakan synchronization primitives (RwLock, Mutex). Race condition akan di cek di compile time
+
+Perbedaan:
+Java: Static var mutable, safety adalah programmer responsibility (runtime errors possible)
+Rust: Static var harus protected oleh locks, safety guaranteed (compile-time errors)
+
 #### Reflection Subscriber-2
